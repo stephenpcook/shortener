@@ -4,6 +4,8 @@ from pathlib import Path
 
 from jinja2 import Environment, PackageLoader
 
+from .data import get_connection, get_urls
+
 THIS_DIR = Path(__file__).parent
 OUTPUT_DIR = THIS_DIR / "../../output"
 
@@ -31,5 +33,11 @@ def populate_url(long_url: str, short_name: str | None = None):
         f.write(html_text(long_url))
 
 
+def urls_from_db():
+    conn = get_connection()
+    for pair in get_urls(conn):
+        populate_url(pair[1], pair[0])
+
+
 if __name__ == "__main__":
-    populate_url("https://www.example.org")
+    urls_from_db()

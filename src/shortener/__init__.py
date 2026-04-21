@@ -1,2 +1,5 @@
+from .shortener import urls_from_db
+
+
 def main() -> None:
-    print("Hello from shortener!")
+    urls_from_db()
