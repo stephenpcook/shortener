@@ -5,6 +5,7 @@ from pathlib import Path
 from jinja2 import Environment, PackageLoader
 
 from .data import get_connection, get_urls
+from .data_yaml import get_urls as get_yaml_urls
 
 THIS_DIR = Path(__file__).parent
 OUTPUT_DIR = THIS_DIR / "../../output"
@@ -39,5 +40,15 @@ def urls_from_db():
         populate_url(pair[1], pair[0])
 
 
+def urls_from_yaml():
+    breakpoint()
+    for k, v in get_yaml_urls("shortener.yaml").items():
+        populate_url(v, k)
+
+
+def main():
+    urls_from_yaml()
+
+
 if __name__ == "__main__":
-    urls_from_db()
+    main()

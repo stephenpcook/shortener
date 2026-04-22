@@ -1,5 +1,3 @@
-from .shortener import urls_from_db
+from .shortener import main
 
-
-def main() -> None:
-    urls_from_db()
+__all__ = [main]
