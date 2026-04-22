@@ -11,3 +11,6 @@ wheels/
 
 # Output files
 output/go/*
+
+# Databse
+shortener.db
